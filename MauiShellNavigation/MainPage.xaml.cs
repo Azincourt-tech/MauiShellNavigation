@@ -1,24 +1,23 @@
-﻿namespace MauiShellNavigation
+﻿using MauiShellNavigation.Pages;
+
+namespace MauiShellNavigation
 {
     public partial class MainPage : ContentPage
     {
-        int count = 0;
-
         public MainPage()
         {
             InitializeComponent();
         }
 
-        private void OnCounterClicked(object? sender, EventArgs e)
+        private async void Button_Clicked(object sender, EventArgs e)
         {
-            count++;
+            var nome = Uri.EscapeDataString(txtNome.Text ?? string.Empty);
+            await Shell.Current.GoToAsync($"{nameof(HomePage)}?username={nome}");
+        }
 
-            if (count == 1)
-                CounterBtn.Text = $"Clicked {count} time";
-            else
-                CounterBtn.Text = $"Clicked {count} times";
-
-            SemanticScreenReader.Announce(CounterBtn.Text);
+        private async void button1_Clicked(object sender, EventArgs e)
+        {
+            await Shell.Current.GoToAsync(nameof(Page2));
         }
     }
 }
